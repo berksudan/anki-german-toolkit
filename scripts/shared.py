@@ -34,6 +34,7 @@ class CardCategory(enum.StrEnum):
         "KONNEKTOR WORTSTELLUNG (POS. 0/POS. 1/POS. 3/VERB AM ENDE)"
     )
     LOKALE_PRAEPOSITION_BEDEUTUNG = "LOKALE PRÄPOSITION BEDEUTUNG"
+    LUECKENSATZ_PRAEPOSITION = "LÜCKENSATZ PRÄPOSITION"
     PRAEPOSITIONALERGAENZUNG_AKK_DATIV = "PRÄPOSITIONALERGÄNZUNG (AKKUSATIV/DATIV)"
     PRAEPOSITION_REKTION = "PRÄPOSITION REKTION"
     PRAETERITUM_HAT_IST_PERFEKT = "PRÄTERITUM ⋀ HAT/IST + PERFEKT"
@@ -152,6 +153,11 @@ CATEGORY_TO_FORMAT: dict[CardCategory, CardFormat] = {
     ),
     CardCategory.PRAEPOSITION_REKTION: CardFormat(
         template="{STR_GERMAN};{CASE_SECTION}", example="bis;AKKUSATIV"
+    ),
+    CardCategory.LUECKENSATZ_PRAEPOSITION: CardFormat(
+        template="{STR_GERMAN_1};{STR_GERMAN_2}",
+        example="Nach der Grundschule geht er ___ Gymnasium. (mit Artikel);AUFS | ZUM",
+        back_alternatives=BackAlternatives.JOINED_BY_TRANSLATION_SEPARATOR,
     ),
     CardCategory.QUIZFRAGE: CardFormat(
         template="{STR_ANY_1};{STR_ANY_2}",
