@@ -1,6 +1,7 @@
 import dataclasses
 import enum
 import functools
+import html
 import typing
 
 import pydantic
@@ -202,6 +203,13 @@ class AnkiCard(pydantic.BaseModel):
     model_config = pydantic.ConfigDict(frozen=True)
     front: str = pydantic.Field(..., pattern=r"^\S[^:]*: [^:]*\S$")
     back: str = pydantic.Field(..., pattern=r"^\S.*\S$")
+
+    @pydantic.field_validator("front", "back")
+    @classmethod
+    def _reject_html_entities(cls, text: str) -> str:
+        if html.unescape(text) != text:
+            raise ValueError("HTML entity in card text", text)
+        return text
 
     @functools.cached_property
     def to_str(self) -> str:

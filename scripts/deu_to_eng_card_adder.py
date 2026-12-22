@@ -2,7 +2,6 @@ import collections
 import dataclasses
 import pathlib
 import pprint
-import re
 import typing
 
 from scripts.anki_connect_client import AnkiConnectClient
@@ -20,13 +19,6 @@ class _TranslationPair:
 
 def _load_cards() -> list[AnkiCard]:
     anki_cards = [stored.card for stored in AnkiConnectClient().find_all_cards()]
-    html_char_pattern: re.Pattern[str] = re.compile(r"&\w+;")
-    for anki_card in anki_cards:
-        if html_char_pattern.search(anki_card.front) or html_char_pattern.search(
-            anki_card.back
-        ):
-            raise ValueError(f"[ERROR] HTML character found in `{anki_card=}`")
-
     print(f"[INFO] Collected `{len(anki_cards)}` cards.")
     anki_card_categories: list[CardCategory] = [ac.category for ac in anki_cards]
     print(f"[INFO] Collected `{len(set(anki_card_categories))}` categories.")
