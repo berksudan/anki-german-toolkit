@@ -1,24 +1,15 @@
 import collections
-import csv
 import dataclasses
-import enum
 import pathlib
 import pprint
 import re
 import typing
 
+from scripts.anki_connect_client import AnkiConnectClient
 from scripts.shared import TRANSLATION_SEPARATOR, AnkiCard, CardCategory
 
-_INPUT_FILE_DELIMITER = "\t"
-_INPUT_FILEPATH = pathlib.Path("input_deck/Deutsche Übung.txt")
 _OUTPUT_FILE_DELIMITER = ";"
 _OUTPUT_FILEPATH = pathlib.Path("output/upserted_translations.csv")
-
-
-class _MetadataTag(enum.StrEnum):
-    SEPARATOR = "#separator:"
-    HTML = "#html:"
-    TAGS_COLUMN = "#tags column:"
 
 
 @dataclasses.dataclass(frozen=True, kw_only=True)
@@ -27,29 +18,15 @@ class _TranslationPair:
     eng: str
 
 
-def _fetch_cards(*, raw_rows: list[list[str]]) -> list[AnkiCard]:
-    ignored_row_count = 0
-    anki_cards: list[AnkiCard] = []
+def _load_cards() -> list[AnkiCard]:
+    anki_cards = [stored.card for stored in AnkiConnectClient().find_all_cards()]
     html_char_pattern: re.Pattern[str] = re.compile(r"&\w+;")
-    for row in raw_rows:
-        if not row[-1]:
-            row.pop()
-        if any(html_char_pattern.search(row_part) for row_part in row):
-            raise ValueError(f"[ERROR] HTML character found in `{row=}`")
-        row_first_part, *_ = row
-        if any(row_first_part.startswith(pref) for pref in _MetadataTag):
-            print(f"[WARN] Skipping metadata {row=}")
-            ignored_row_count += 1
-            continue
-        try:
-            front, back = row
-            anki_card = AnkiCard(front=front, back=back)
-        except ValueError as err:
-            raise ValueError(f"[ERROR] Validation error in `{row=}`") from err
+    for anki_card in anki_cards:
+        if html_char_pattern.search(anki_card.front) or html_char_pattern.search(
+            anki_card.back
+        ):
+            raise ValueError(f"[ERROR] HTML character found in `{anki_card=}`")
 
-        anki_cards.append(anki_card)
-
-    print(f"[INFO] Ignored `{ignored_row_count}` rows.")
     print(f"[INFO] Collected `{len(anki_cards)}` cards.")
     anki_card_categories: list[CardCategory] = [ac.category for ac in anki_cards]
     print(f"[INFO] Collected `{len(set(anki_card_categories))}` categories.")
@@ -145,10 +122,7 @@ def _write_upserted_translation_pairs(
 
 
 def run_deu_to_eng_card_adder() -> None:
-    with _INPUT_FILEPATH.open("r", encoding="utf-8") as fp:
-        raw_rows = list(csv.reader(fp, delimiter=_INPUT_FILE_DELIMITER))
-
-    anki_cards: list[AnkiCard] = _fetch_cards(raw_rows=raw_rows)
+    anki_cards: list[AnkiCard] = _load_cards()
     deu_to_eng_pairs: list[_TranslationPair] = _fetch_deu_to_eng_pairs(cards=anki_cards)
     eng_to_deu_pairs: list[_TranslationPair] = _fetch_eng_to_deu_pairs(cards=anki_cards)
 
