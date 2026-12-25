@@ -34,6 +34,7 @@ Category abbreviations the input may use:
    - Shape each card like its category's example, in plain text without HTML tags such as `<br>` unless the example has them.
    - Write German nouns on a card with their definite article unless the card tests it, and separable verb infinitives with `*`, e.g. `ab*holen`.
    - On the German term of a translation card (a category starting with `DEU → ENG`), write the case a preposition governs after the preposition and a space as `+ Akk.`, `+ Dat.` or `+ Gen.`, e.g. `sich wehren gegen + Akk.`, even when the input writes it another way, such as `(+A)` or `(+D)`.
+   - Start every parenthesis that holds examples on a card with the abbreviation for “for example” in the language of those examples, `z.B.` for German and `e.g.` for English, so they never read as part of the answer, e.g. `IRGEND- (z.B. irgendjemand, irgendetwas)`.
    - Draft a `QUIZFRAGE` card following `QUIZFRAGE Card Selection and Wording`.
    - Draft a two-part connector, such as `je … desto`, as one card per part, writing on each front the part followed by `(IN <whole connector>)`, e.g. `je (IN je … desto)` and `desto (IN je … desto)`.
 4. Draft each English translation as its own card, e.g. `a` → `b` and `a` → `c`, and apply these rules to each:
