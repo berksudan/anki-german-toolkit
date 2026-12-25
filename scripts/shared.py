@@ -26,6 +26,7 @@ class CardCategory(enum.StrEnum):
     IMPERATIV_DU_FORM = "IMPERATIV DU-FORM"
     IMPERATIV_IHR_FORM = "IMPERATIV IHR-FORM"
     IMPERATIV_SIE_FORM = "IMPERATIV SIE-FORM"
+    INDEFINITPRONOMEN = "INDEFINITPRONOMEN (EIN-/KEIN-/WELCH-)"
     KOLLOKATION_VERB = "KOLLOKATION VERB"
     KOMPARATIV_SUPERLATIV = "KOMPARATIV ⋀ SUPERLATIV"
     KONJUGATION_ICH_DU_ES = "KONJUGATION (ICH/DU/ES)"
@@ -159,6 +160,10 @@ CATEGORY_TO_FORMAT: dict[CardCategory, CardFormat] = {
         template="{STR_GERMAN_1};{STR_GERMAN_2}",
         example="Nach der Grundschule geht er ___ Gymnasium. (mit Artikel);AUFS | ZUM",
         back_alternatives=BackAlternatives.JOINED_BY_TRANSLATION_SEPARATOR,
+    ),
+    CardCategory.INDEFINITPRONOMEN: CardFormat(
+        template="{STR_GERMAN_1};{STR_GERMAN_2}",
+        example="Ich habe ein Auto. → Ich habe auch ___!;EINS",
     ),
     CardCategory.QUIZFRAGE: CardFormat(
         template="{STR_ANY_1};{STR_ANY_2}",

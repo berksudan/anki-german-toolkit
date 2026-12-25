@@ -103,7 +103,8 @@ Category abbreviations the input may use:
 
 - Create or rename a category in `CardCategory` and `CATEGORY_TO_FORMAT` in `scripts/shared.py`, never only in a drafted card.
 - Name no specific category in a rule added to this skill; describe the cards it covers by what they test, since `list` is the only source of category names and a rename would leave a named rule stale.
-- Write a category name as upper-case German grammar terms with umlauts kept, naming the front's item before what the back tests, e.g. `PRÄPOSITION REKTION`.
+- Write a category name as upper-case German grammar terms with umlauts kept, leading with the term that lets a learner tell the category apart from every other one at a glance, e.g. `KOLLOKATION VERB`.
+- Choose a new category and its name by what its cards test, never by treating an existing category as precedent or reusing its words or pattern for consistency.
 - Pick the precise grammar term over a word with an everyday meaning, e.g. `ADVERBIALE ANGABE` over `ANGABE`.
 - Join two tested properties in a category name with ` ⋀ `, e.g. `ARTIKEL ⋀ PLURAL`, and put its scope or answer options in parentheses, e.g. `KONJUGATION (ICH/DU/ES)`.
 - Keep `:` out of category names, since `AnkiCard` splits a card's front on `: `.
