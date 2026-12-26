@@ -5,9 +5,13 @@ import pydantic
 
 from scripts.anki_connect_models import AnkiConnectReply, RpcReply
 
-_ANKI_CONNECT_URL = "http://127.0.0.1:8765"
+_ANKI_CONNECT_HOST = "127.0.0.1"
+_ANKI_CONNECT_PORT = 8765
+_ANKI_CONNECT_URL = f"http://{_ANKI_CONNECT_HOST}:{_ANKI_CONNECT_PORT}"
 _ANKI_CONNECT_RPC_URL = _ANKI_CONNECT_URL + "/api/v1"
 _ANKI_CONNECT_VERSION = 6
+
+ANKI_CONNECT_ADDRESS = (_ANKI_CONNECT_HOST, _ANKI_CONNECT_PORT)
 
 
 def _post_json(*, url: str, request_body: str) -> bytes:

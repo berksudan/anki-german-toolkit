@@ -26,5 +26,8 @@ cards-list:
 cards-lookup *words:
     @uv run --env-file .env python -m scripts.suggest_anki_cards_cli lookup "$@"
 
+cards-find *searches:
+    @uv run --env-file .env python -m scripts.suggest_anki_cards_cli find "$@"
+
 cards-build json:
     @uv run python -m scripts.suggest_anki_cards_cli build "$1"

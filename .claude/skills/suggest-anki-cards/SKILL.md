@@ -4,6 +4,7 @@ description: Suggest Anki card categories for German words, sentences or given c
 argument-hint: <German words, sentences or cards to check>
 allowed-tools:
   - Bash(just cards-build *)
+  - Bash(just cards-find *)
   - Bash(just cards-list)
   - Bash(just cards-lookup *)
   - Bash(just duden *)
@@ -26,8 +27,9 @@ Category abbreviations the input may use:
 !`just cards-list`
 
 1. Work from the `list` output above for categories, formats, separators and suffix tags; never work from memory.
-2. For each input entry, use the categories the input names; otherwise ask with one multi-select `AskUserQuestion` question per entry, quoting that entry's whole input line verbatim in the question and keeping its header from reading as part of another entry, offering up to 4 categories whose example shows the entry fits, with `QUIZFRAGE` only as a last resort per `QUIZFRAGE Card Selection and Wording`.
-3. Draft one card per selected category:
+2. Check the Anki deck for every input entry on every run, before asking about categories or drafting, following `Anki Deck Check`.
+3. For each input entry, use the categories the input names; otherwise ask with one multi-select `AskUserQuestion` question per entry, quoting that entry's whole input line verbatim in the question and keeping its header from reading as part of another entry, offering up to 4 categories whose example shows the entry fits, with `QUIZFRAGE` only as a last resort per `QUIZFRAGE Card Selection and Wording`.
+4. Draft one card per selected category:
    - Base every German word, article, plural, form, sense and grammar fact on a card, and every German use a step relies on, on standard German (Hochdeutsch) as used in Germany, leaving out Austrian, Swiss, regional and dialect variants, such as those `just duden` labels `österreichisch`, `schweizerisch` or `süddeutsch`.
    - When an input entry exists only as an Austrian, Swiss, regional or dialect variant, say so and suggest the word used in Germany instead of drafting its cards.
    - Shape each card like its category's example, in plain text without HTML tags such as `<br>` unless the example has them.
@@ -36,33 +38,43 @@ Category abbreviations the input may use:
    - Start every parenthesis that holds examples on a card with the abbreviation for “for example” in the language of those examples, `z. B.` for German and `e.g.` for English, so they never read as part of the answer, e.g. `IRGEND- (z. B. irgendjemand, irgendetwas)`.
    - Draft a `QUIZFRAGE` card following `QUIZFRAGE Card Selection and Wording`.
    - Draft a two-part connector, such as `je … desto`, as one card per part, writing on each front the part followed by `(IN <whole connector>)`, e.g. `je (IN je … desto)` and `desto (IN je … desto)`.
-4. Draft each English translation as its own card, e.g. `a` → `b` and `a` → `c`, and apply these rules to each:
+5. Draft each English translation as its own card, e.g. `a` → `b` and `a` → `c`, and apply these rules to each:
    - Synthesize the best translation from every source in `Translation Source Ranking`, trusting them in that ranking's order without discarding a lower source just because a higher one has an answer.
    - Use the shortest common equivalent that translates back to this German word, not to a near-synonym, in US spelling, e.g. `to organize`, not `to organise`. If the meaning depends on context, add one card per common sense, as few as cover them.
    - Start verbs with `to`, and mark `[adj]` or `[adv]` on both the German word and the translation, e.g. `witzig [adj]` → `witty [adj]`. Mark `[pl]` on a term that is grammatically plural and `[sg]` on a term that looks plural but is singular, judging the German word and the translation each on its own, e.g. `die Möbel [pl]` → `furniture` and `die Nachricht` → `news [sg]`. For a person noun that has both a male and a female form, mark `[m.]` or `[f.]` on the translation, and also on the German word when its form is the same for both genders, e.g. `Prominente [f.]` → `celebrity [f.]` but `Richterin` → `judge [f.]`. The translation's `sth.`/`sb.` must match the German word's `etw.`/`jmdn.`/`jmdm.`/`jmds.`, e.g. `etw. ab*geben` → `to submit sth.`; leave out senses that don't.
    - Put a German suffix tag at the end of the German term and an English suffix tag at the end of the English term, as `list` assigns them, e.g. `gekommen [part.II]` → `come [pp]`.
    - Read each translation also as the question of the `ENG → DEU` card that `scripts/deu_to_eng_card_adder.py` later makes from it, merging the German terms of every translation with the exact same English string, suffix tags, `(e.g. …)` and `(i.e. …)` included. If that question, whichever source the translation came from, could still lead to another common German word or sense, one that isn't interchangeable with this German term in the card's sense, checking every common German translation of that English string and counting a word as interchangeable only when it fits every common use of this German term in that sense, add `(e.g. …)` usage examples and/or the fewest of the suffix tags `list` prints (such as `[noun]`, never a made-up `[…]` tag) until it can't, picking ones this German term fits and the other one doesn't, without repeating the translation; use an `(i.e. …)` gloss instead of examples when no short example shows the sense, and add no example, gloss or tag against another word that none of them rules out.
    - Word each `(e.g. …)` usage example as a typical object, subject or complement of the English translation in the card's sense, taken from that sense's common German uses, in common English words a learner knows, and continuing the translation's own construction, e.g. `to assign sb. (e.g. to a task)`, `equipment (e.g. of a car)`.
-5. Verify the cards:
+6. Verify the cards:
    - Verify that every card is factually correct as a whole, including each suffix tag, `(e.g. …)` usage example and `(i.e. …)` gloss, which must hold for the German term in the sense and word class the card tests even when added to satisfy another rule; fix and recheck until a full pass finds nothing off.
    - Check each German word's article, plural, forms and senses against `just duden <word>`, passing the bare word without article or `*`; when it lists several matching words, rerun with `-r <n>` for each one the card could mean, e.g. `just duden Regen -r 1`.
    - Run `Translation Usage Test` on each translation, replacing one that fails with one that passes.
    - Leave the format checks that `just cards-build --help` lists to `just cards-build` rather than rechecking them here.
-6. Merge each entry's translation cards of one category with the translation separator into `a` → `b | c`.
-7. Trim each merged card to the fewest translations that cover the German word's common senses:
+7. Merge each entry's translation cards of one category with the translation separator into `a` → `b | c`.
+8. Trim each merged card to the fewest translations that cover the German word's common senses:
    - Keep one translation per sense, at most two in total; keep more only when each extra one names a sense no other kept translation covers.
    - Within one sense, keep the everyday word over a formal or technical one, then the translation the highest-ranked source in `Translation Source Ranking` confirms, then the one the most sources confirm.
    - Replace a translation rarely used in everyday English with an everyday word for the same sense that passes `Translation Usage Test`, keeping the rare one only when no such everyday word exists.
    - On the trimmed card, keep an `[adj]` or `[adv]` tag on the German term only when every remaining translation carries it; otherwise drop that tag from the German term and every translation, and tell the senses apart with `(e.g. …)` usage examples or `(i.e. …)` glosses instead.
-8. Print one Markdown table covering every entry with a translation, one row per translation, with the bold header `| **Entry** | **Translation** | **Why** | **DEU** | **ENG** |`; in each row put the card's front in bold, the translation, one short sentence justifying it, and one example sentence with its English translation, taken from the German uses that `Translation Usage Test` ran on, with the entry and its translation in `***…***`.
-9. Pass the trimmed cards as one JSON argument to `just cards-build` (see `just cards-build --help` for the input), fix any card it rejects, and print its output unchanged in one code block. Do not edit repository files.
-10. Ask for approval with single-select `AskUserQuestion` questions:
+9. Print one Markdown table covering every entry with a translation, one row per translation, with the bold header `| **Entry** | **Translation** | **Why** | **DEU** | **ENG** |`; in each row put the card's front in bold, the translation, one short sentence justifying it, and one example sentence with its English translation, taken from the German uses that `Translation Usage Test` ran on, with the entry and its translation in `***…***`.
+10. Pass the trimmed cards as one JSON argument to `just cards-build` (see `just cards-build --help` for the input), fix any card it rejects, and print its output unchanged in one code block. Do not edit repository files.
+11. Ask for approval with single-select `AskUserQuestion` questions:
    - Ask each yes/no choice left for the user, such as whether to add a card for another common use of an entry, as its own question with the options `Yes` and `No`, in calls of up to 4 questions each, and revise from the relevant step on each `Yes` before asking the approval question.
    - Before asking the approval question, write the final `build` output to a temporary file outside the repository and pick the clipboard command the current environment provides that copies that file with its tabs and without a trailing newline, so copying after `Approve` takes one command.
    - Ask whether the user approves the cards in a call without other kinds of questions, with the options `Approve` and `Chat about this`, each with only a `label` and a `description`, and list every card in the question text as its own numbered line `<category>: <front> → <back>`, with the wording from the `build` output unchanged.
    - Keep each approval question's text under 1,500 characters, so the dialog shows it whole, by splitting a longer card list between cards over several approval questions with continuous numbering.
    - After `Approve` on every approval question, run the clipboard command picked for the `build` output file as the next tool call, with no other step before it.
    - When an answer asks for a change, copy nothing: after `Chat about this`, wait for the user's feedback in the chat, and take a typed `Other` answer to any question as feedback; then revise from the relevant step and ask again.
+
+## Anki Deck Check
+
+- Search the deck with one `just cards-find <search>...` call holding one quoted search per input entry; the command starts the Anki app when it isn't running and then closes it again, and leaves an app that was already open running.
+- Match each German word in a deck search by its stem between `*` wildcards, joining its related forms with ` or `, and for a separable verb also the form with its `*` escaped, e.g. `'*aufreg* or *aufgeregt* or *auf\*reg*'`.
+- Draft no card whose tested fact an existing card already covers, whatever that card's exact front or category; name the existing card to the user instead.
+- When an existing card has the same front as a drafted card but lacks part of its back, print the existing card with its proposed new front and back as an update, together with every reverse card whose text the update makes stale, and keep the drafted card out of the `build` input, since a second card with that front would be a duplicate.
+- Only read from the deck during `Anki Deck Check`; change existing cards only when the user asks for it.
+- When `just cards-find` fails, read its error, fix the cause and retry, and then try every other way to read the deck that `AGENTS.md` describes, such as starting the app and calling AnkiConnect directly, closing any app you started yourself afterwards.
+- Continue without the deck check only after every way to read the deck has failed, and then put `**⚠️ ANKI DECK NOT CHECKED: <reason>. These cards may duplicate existing ones.**` as the first line of the reply that prints the cards and repeat that warning without the bold markers at the top of every approval question.
 
 ## Translation Source Ranking
 

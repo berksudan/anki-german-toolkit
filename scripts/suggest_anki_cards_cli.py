@@ -1,9 +1,12 @@
 import argparse
+import collections.abc
 import enum
 import typing
 
 import pydantic
 
+from scripts.anki_app import keep_anki_app_open
+from scripts.anki_connect_client import AnkiConnectClient
 from scripts.card_draft import DRAFT_CARD_CHECKS_DESCRIPTION, DraftCard
 from scripts.shared import (
     CATEGORY_TO_FORMAT,
@@ -19,6 +22,7 @@ from scripts.translation_suggestions import print_translation_suggestions
 class _Command(enum.Enum):
     LIST = "list"
     BUILD = "build"
+    FIND = "find"
     LOOKUP = "lookup"
 
 
@@ -44,6 +48,19 @@ def _print_validated_rows(*, drafts_json: str) -> None:
         print(f"{card.category}\t{card.front_without_category}\t{card.back}")
 
 
+def _print_stored_cards(*, searches: collections.abc.Collection[str]) -> None:
+    with keep_anki_app_open():
+        anki_connect_client = AnkiConnectClient()
+        for search in searches:
+            stored_cards = anki_connect_client.find_cards(query=search)
+            print(f"{search}: {len(stored_cards)} cards")
+            for stored_card in stored_cards:
+                print(
+                    f"{stored_card.note_id}"
+                    f"\t{stored_card.card.front}\t{stored_card.card.back}"
+                )
+
+
 def _dispatch_command_from_cli() -> None:
     parser = argparse.ArgumentParser(
         description=(
@@ -55,6 +72,10 @@ def _dispatch_command_from_cli() -> None:
             "shaped like each category's example, validate each card against "
             f"{DRAFT_CARD_CHECKS_DESCRIPTION}, and print it "
             "as a tab-separated spreadsheet row. "
+            "`find SEARCH...`: print the cards of the Anki deck that match each "
+            "Anki browser search as tab-separated note ID, front and back, "
+            "starting the Anki app when it isn't running and closing it "
+            "afterwards only in that case (needs the variables from `.env`). "
             "`lookup WORD...`: print a Markdown table of Azure dictionary "
             "translations per German word with part of speech, confidence, "
             "back-translations with their frequency counts and, when another "
@@ -71,6 +92,8 @@ def _dispatch_command_from_cli() -> None:
         case _Command.BUILD:
             (drafts_json,) = arguments.inputs
             _print_validated_rows(drafts_json=drafts_json)
+        case _Command.FIND:
+            _print_stored_cards(searches=arguments.inputs)
         case _Command.LOOKUP:
             print_translation_suggestions(german_words=arguments.inputs)
         case unreachable:
