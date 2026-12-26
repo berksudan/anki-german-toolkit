@@ -29,5 +29,8 @@ cards-lookup *words:
 cards-find *searches:
     @uv run --env-file .env python -m scripts.suggest_anki_cards_cli find "$@"
 
+cards-sync:
+    @uv run --env-file .env python -m scripts.suggest_anki_cards_cli sync
+
 cards-build json:
     @uv run python -m scripts.suggest_anki_cards_cli build "$1"

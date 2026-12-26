@@ -7,6 +7,7 @@ allowed-tools:
   - Bash(just cards-find *)
   - Bash(just cards-list)
   - Bash(just cards-lookup *)
+  - Bash(just cards-sync)
   - Bash(just duden *)
   - Bash(xclip *)
 ---

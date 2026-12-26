@@ -24,6 +24,7 @@ class _Command(enum.Enum):
     BUILD = "build"
     FIND = "find"
     LOOKUP = "lookup"
+    SYNC = "sync"
 
 
 def _print_suggestible_categories() -> None:
@@ -61,6 +62,12 @@ def _print_stored_cards(*, searches: collections.abc.Collection[str]) -> None:
                 )
 
 
+def _sync_anki_collection() -> None:
+    with keep_anki_app_open():
+        AnkiConnectClient().sync()
+    print("Synced with AnkiWeb")
+
+
 def _dispatch_command_from_cli() -> None:
     parser = argparse.ArgumentParser(
         description=(
@@ -80,7 +87,9 @@ def _dispatch_command_from_cli() -> None:
             "translations per German word with part of speech, confidence, "
             "back-translations with their frequency counts and, when another "
             "German word is the most frequent back-translation, that word "
-            "(needs the variables from `.env`)."
+            "(needs the variables from `.env`). "
+            "`sync`: sync the Anki collection with AnkiWeb, starting and "
+            "closing the Anki app like `find` (needs the variables from `.env`)."
         )
     )
     parser.add_argument("command", choices=[command.value for command in _Command])
@@ -96,6 +105,8 @@ def _dispatch_command_from_cli() -> None:
             _print_stored_cards(searches=arguments.inputs)
         case _Command.LOOKUP:
             print_translation_suggestions(german_words=arguments.inputs)
+        case _Command.SYNC:
+            _sync_anki_collection()
         case unreachable:
             typing.assert_never(unreachable)
 
