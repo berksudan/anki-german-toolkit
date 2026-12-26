@@ -6,7 +6,6 @@ allowed-tools:
   - Bash(just cards-build *)
   - Bash(just cards-list)
   - Bash(just cards-lookup *)
-  - Bash(just cards-preview *)
   - Bash(just duden *)
   - Bash(xclip *)
 ---
@@ -60,8 +59,9 @@ Category abbreviations the input may use:
 10. Ask for approval with single-select `AskUserQuestion` questions:
    - Ask each yes/no choice left for the user, such as whether to add a card for another common use of an entry, as its own question with the options `Yes` and `No`, in calls of up to 4 questions each, and revise from the relevant step on each `Yes` before asking the approval question.
    - Before asking the approval question, write the final `build` output to a temporary file outside the repository and pick the clipboard command the current environment provides that copies that file with its tabs and without a trailing newline, so copying after `Approve` takes one command.
-   - Ask whether the user approves the cards as the only question in its call, with the options `Approve` and `Chat about this` and, as the preview of both options, the output of `just cards-preview` run on the same JSON as `build`, unchanged.
-   - After `Approve`, run the clipboard command picked for the `build` output file as the next tool call, with no other step before it.
+   - Ask whether the user approves the cards in a call without other kinds of questions, with the options `Approve` and `Chat about this`, each with only a `label` and a `description`, and list every card in the question text as its own numbered line `<category>: <front> → <back>`, with the wording from the `build` output unchanged.
+   - Keep each approval question's text under 1,500 characters, so the dialog shows it whole, by splitting a longer card list between cards over several approval questions with continuous numbering.
+   - After `Approve` on every approval question, run the clipboard command picked for the `build` output file as the next tool call, with no other step before it.
    - When an answer asks for a change, copy nothing: after `Chat about this`, wait for the user's feedback in the chat, and take a typed `Other` answer to any question as feedback; then revise from the relevant step and ask again.
 
 ## Translation Source Ranking
