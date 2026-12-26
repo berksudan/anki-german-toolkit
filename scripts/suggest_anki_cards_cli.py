@@ -11,6 +11,7 @@ from scripts.card_draft import DRAFT_CARD_CHECKS_DESCRIPTION, DraftCard
 from scripts.shared import (
     CATEGORY_TO_FORMAT,
     NO_PLURAL,
+    NO_PREPOSITION,
     TRANSLATION_SEPARATOR,
     AnkiCard,
     SuffixTag,
@@ -30,6 +31,7 @@ class _Command(enum.Enum):
 def _print_suggestible_categories() -> None:
     print(f"Translation separator: {TRANSLATION_SEPARATOR!r}")
     print(f"{{OPTIONAL_PLURAL}} for a noun without a plural: {NO_PLURAL!r}")
+    print(f"{{PREPOSITION}} for a case without a preposition: {NO_PREPOSITION!r}")
     for language in SuffixTagLanguage:
         tags = ", ".join(
             tag.value.text for tag in SuffixTag if tag.value.language is language
@@ -72,6 +74,7 @@ def _dispatch_command_from_cli() -> None:
     parser = argparse.ArgumentParser(
         description=(
             "`list`: print the translation separator, the no-plural value, "
+            "the no-preposition value, "
             "the allowed `[…]` suffix tags by the language of the term they "
             "follow and the suggestible "
             "categories with their `front;back` format and an example card. "

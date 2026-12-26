@@ -19,7 +19,7 @@ Category abbreviations the input may use:
 - `DGV` = `DAS GEGENTEIL VON`
 - `QF` = `QUIZFRAGE`
 
-`list` output with the categories and their formats and example cards, the translation separator, the no-plural value and the allowed suffix tags by the language of the term each follows:
+`list` output with the categories and their formats and example cards, the translation separator, the no-plural value, the no-preposition value and the allowed suffix tags by the language of the term each follows:
 
 !`just cards list`
 

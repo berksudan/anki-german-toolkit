@@ -77,6 +77,7 @@ class SuffixTag(enum.Enum):
 
 
 NO_PLURAL = "NO PLURAL"
+NO_PREPOSITION = "NO PREPOSITION"
 TRANSLATION_SEPARATOR = " | "
 
 
@@ -167,7 +168,7 @@ CATEGORY_TO_FORMAT: dict[CardCategory, CardFormat] = {
     ),
     CardCategory.QUIZFRAGE: CardFormat(
         template="{STR_ANY_1};{STR_ANY_2}",
-        example="helfen + (DATIV ODER AKKUSATIV)?;helfen + DATIV",
+        example="NICHT einfügen in „Wir sind wegen des Regens gekommen“ (Satznegation)?;Wir sind wegen des Regens NICHT gekommen.",
     ),
     CardCategory.ADVERBIALE_ANGABE_TEKAMOLO: CardFormat(
         template="{STR_GERMAN_1};{STR_GERMAN_2}", example="nach dem Essen;TE (Temporal)"

@@ -12,6 +12,7 @@ from scripts.anki_connect_client import AnkiConnectClient
 from scripts.shared import (
     CATEGORY_TO_FORMAT,
     NO_PLURAL,
+    NO_PREPOSITION,
     AnkiCard,
     CardCategory,
     ColorCode,
@@ -28,6 +29,7 @@ class _Preposition(enum.StrEnum):
     GEGEN = "GEGEN"
     MIT = "MIT"
     NACH = "NACH"
+    NONE = NO_PREPOSITION
     OHNE = "OHNE"
     UM = "UM"
     UNTER = "UNTER"
