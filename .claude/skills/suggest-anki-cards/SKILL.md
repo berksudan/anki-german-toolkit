@@ -101,7 +101,8 @@ Category abbreviations the input may use:
 - Keep hedges such as `meistens` off a `QUIZFRAGE` back; narrow the question or move the exception to its own card until the answer always holds.
 - Test one fact per `QUIZFRAGE` card, splitting a combined question into several cards.
 - Split a `QUIZFRAGE` answer that is a list into one card per item.
-- Cover an important rule with `QUIZFRAGE` cards from both directions, rule → example and example → rule, when each direction practises something the other doesn't.
+- Test each grammar rule behind `QUIZFRAGE` cards from both directions: cards that apply the rule to an example, and as few cards as possible that ask for the rule itself, e.g. `Welches ES kann wegfallen, wenn man den Satz umstellt?` → `ES als PLATZHALTER`.
+- When trimming or revising `QUIZFRAGE` cards, reword an unclear rule card instead of dropping it, and never count a rule stated in parentheses on an example card's back as tested.
 - Keep `:` off a `QUIZFRAGE` front, since `AnkiCard` rejects any `:` after the category prefix, and keep off it any symbol that adds no meaning or already means something else in the deck.
 
 ### QUIZFRAGE Wording Defaults
