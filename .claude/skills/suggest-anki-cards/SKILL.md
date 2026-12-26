@@ -25,7 +25,7 @@ Category abbreviations the input may use:
 
 1. Work from the `list` output above for categories, formats, separators and suffix tags; never work from memory.
 2. Check the Anki deck for every input entry on every run, before asking about categories or drafting, following `Anki Deck Check`.
-3. For each input entry, use the categories the input names; otherwise ask with one multi-select `AskUserQuestion` question per entry, quoting that entry's whole input line verbatim in the question and keeping its header from reading as part of another entry, offering up to 4 categories whose example shows the entry fits, with `QUIZFRAGE` only as a last resort per `QUIZFRAGE Card Selection and Wording`.
+3. For each input entry, use the categories the input names; when it names none, or names `QUIZFRAGE` for a fact another category can test, ask with one multi-select `AskUserQuestion` question per entry, quoting that entry's whole input line verbatim in the question and keeping its header from reading as part of another entry, offering up to 4 categories whose example shows the entry fits, with `QUIZFRAGE` only as a last resort per `QUIZFRAGE Card Selection and Wording`.
 4. Draft one card per selected category:
    - Base every German word, article, plural, form, sense and grammar fact on a card, and every German use a step relies on, on standard German (Hochdeutsch) as used in Germany, leaving out Austrian, Swiss, regional and dialect variants, such as those `just duden` labels `österreichisch`, `schweizerisch` or `süddeutsch`.
    - When an input entry exists only as an Austrian, Swiss, regional or dialect variant, say so and suggest the word used in Germany instead of drafting its cards.
@@ -94,6 +94,7 @@ Category abbreviations the input may use:
 ### QUIZFRAGE Card Requirements
 
 - Suggest `QUIZFRAGE` only for a semi-structured or unstructured fact that no other category can test, since its free-form cards lack the fixed format that keeps the other categories consistent.
+- When the input names `QUIZFRAGE` for a fact that another category can test, offer the fitting categories before drafting, with `QUIZFRAGE` as the last option so the user can still keep it, and draft the categories the user picks along with any others the input names.
 - Make a `QUIZFRAGE` card test the fact the input names, and ask the user for that fact when the input leaves it unclear, instead of guessing one or falling back to a translation or a grammar term the input doesn't mention.
 - Word a `QUIZFRAGE` front so it has exactly one definite answer that a learner can mark right or wrong without weighing their wording, never as an open-ended comparison, explanation or request for a meaning or definition, whose answer is a paraphrase; when no such front can test the fact, draft no `QUIZFRAGE` card for it and tell the user why.
 - Give a `QUIZFRAGE` front only enough context to rule out other correct answers, without hinting at the answer.
