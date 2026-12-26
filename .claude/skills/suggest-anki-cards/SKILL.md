@@ -45,6 +45,8 @@ Category abbreviations the input may use:
 6. Verify the cards:
    - Verify that every card is factually correct as a whole, including each suffix tag, `(e.g. …)` usage example and `(i.e. …)` gloss, which must hold for the German term in the sense and word class the card tests even when added to satisfy another rule; fix and recheck until a full pass finds nothing off.
    - Check each German word's article, plural, forms and senses against `just duden <word>`, passing the bare word without article or `*`; when it lists several matching words, rerun with `-r <n>` for each one the card could mean, e.g. `just duden Regen -r 1`.
+   - Look words up in Duden only through `just duden`, one call at a time, since many requests in a short time can make duden.de block further ones.
+   - When `just duden` fails with an HTTP error, stop calling it for the rest of the run, check the remaining facts against online sources instead, and tell the user the error and which words Duden didn't confirm.
    - Run `Translation Usage Test` on each translation, replacing one that fails with one that passes.
    - Leave the format checks that `just cards --help` lists to `just cards build` rather than rechecking them here.
 7. Merge each entry's translation cards of one category with the translation separator into `a` → `b | c`.

@@ -18,7 +18,7 @@ setup:
     echo "Activate the virtual environment: source {{ VENV_DIR }}/bin/activate"
 
 duden word *options:
-    @uv run duden "$@"
+    @uv run python -m scripts.duden_cli "$@"
 
 cards command *inputs:
     @uv run --env-file .env python -m scripts.suggest_anki_cards_cli "$@"
