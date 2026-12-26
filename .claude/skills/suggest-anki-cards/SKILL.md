@@ -3,11 +3,7 @@ name: suggest-anki-cards
 description: Suggest Anki card categories for German words, sentences or given cards to check, and print the chosen cards as rows to paste into a spreadsheet (Proton Sheets, Google Sheets, Excel, etc.).
 argument-hint: <German words, sentences or cards to check>
 allowed-tools:
-  - Bash(just cards-build *)
-  - Bash(just cards-find *)
-  - Bash(just cards-list)
-  - Bash(just cards-lookup *)
-  - Bash(just cards-sync)
+  - Bash(just cards *)
   - Bash(just duden *)
   - Bash(xclip *)
 ---
@@ -25,7 +21,7 @@ Category abbreviations the input may use:
 
 `list` output with the categories and their formats and example cards, the translation separator, the no-plural value and the allowed suffix tags by the language of the term each follows:
 
-!`just cards-list`
+!`just cards list`
 
 1. Work from the `list` output above for categories, formats, separators and suffix tags; never work from memory.
 2. Check the Anki deck for every input entry on every run, before asking about categories or drafting, following `Anki Deck Check`.
@@ -50,7 +46,7 @@ Category abbreviations the input may use:
    - Verify that every card is factually correct as a whole, including each suffix tag, `(e.g. …)` usage example and `(i.e. …)` gloss, which must hold for the German term in the sense and word class the card tests even when added to satisfy another rule; fix and recheck until a full pass finds nothing off.
    - Check each German word's article, plural, forms and senses against `just duden <word>`, passing the bare word without article or `*`; when it lists several matching words, rerun with `-r <n>` for each one the card could mean, e.g. `just duden Regen -r 1`.
    - Run `Translation Usage Test` on each translation, replacing one that fails with one that passes.
-   - Leave the format checks that `just cards-build --help` lists to `just cards-build` rather than rechecking them here.
+   - Leave the format checks that `just cards --help` lists to `just cards build` rather than rechecking them here.
 7. Merge each entry's translation cards of one category with the translation separator into `a` → `b | c`.
 8. Trim each merged card to the fewest translations that cover the German word's common senses:
    - Keep one translation per sense, at most two in total; keep more only when each extra one names a sense no other kept translation covers.
@@ -58,7 +54,7 @@ Category abbreviations the input may use:
    - Replace a translation rarely used in everyday English with an everyday word for the same sense that passes `Translation Usage Test`, keeping the rare one only when no such everyday word exists.
    - On the trimmed card, keep an `[adj]` or `[adv]` tag on the German term only when every remaining translation carries it; otherwise drop that tag from the German term and every translation, and tell the senses apart with `(e.g. …)` usage examples or `(i.e. …)` glosses instead.
 9. Print one Markdown table covering every entry with a translation, one row per translation, with the bold header `| **Entry** | **Translation** | **Why** | **DEU** | **ENG** |`; in each row put the card's front in bold, the translation, one short sentence justifying it, and one example sentence with its English translation, taken from the German uses that `Translation Usage Test` ran on, with the entry and its translation in `***…***`.
-10. Pass the trimmed cards as one JSON argument to `just cards-build` (see `just cards-build --help` for the input), fix any card it rejects, and print its output unchanged in one code block. Do not edit repository files.
+10. Pass the trimmed cards as one JSON argument to `just cards build` (see `just cards --help` for the input), fix any card it rejects, and print its output unchanged in one code block. Do not edit repository files.
 11. Ask for approval with single-select `AskUserQuestion` questions:
    - Ask each yes/no choice left for the user, such as whether to add a card for another common use of an entry, as its own question with the options `Yes` and `No`, in calls of up to 4 questions each, and revise from the relevant step on each `Yes` before asking the approval question.
    - Before asking the approval question, write the final `build` output to a temporary file outside the repository and pick the clipboard command the current environment provides that copies that file with its tabs and without a trailing newline, so copying after `Approve` takes one command.
@@ -69,18 +65,18 @@ Category abbreviations the input may use:
 
 ## Anki Deck Check
 
-- Search the deck with one `just cards-find <search>...` call holding one quoted search per input entry; the command starts the Anki app when it isn't running and then closes it again, and leaves an app that was already open running.
+- Search the deck with one `just cards find <search>...` call holding one quoted search per input entry; the command starts the Anki app when it isn't running and then closes it again, and leaves an app that was already open running.
 - Match each German word in a deck search by its stem between `*` wildcards, joining its related forms with ` or `, and for a separable verb also the form with its `*` escaped, e.g. `'*aufreg* or *aufgeregt* or *auf\*reg*'`.
 - Draft no card whose tested fact an existing card already covers, whatever that card's exact front or category; name the existing card to the user instead.
 - When an existing card has the same front as a drafted card but lacks part of its back, print the existing card with its proposed new front and back as an update, together with every reverse card whose text the update makes stale, and keep the drafted card out of the `build` input, since a second card with that front would be a duplicate.
 - Only read from the deck during `Anki Deck Check`; change existing cards only when the user asks for it.
-- When `just cards-find` fails, read its error, fix the cause and retry, and then try every other way to read the deck that `AGENTS.md` describes, such as starting the app and calling AnkiConnect directly, closing any app you started yourself afterwards.
+- When `just cards find` fails, read its error, fix the cause and retry, and then try every other way to read the deck that `AGENTS.md` describes, such as starting the app and calling AnkiConnect directly, closing any app you started yourself afterwards.
 - Continue without the deck check only after every way to read the deck has failed, and then put `**⚠️ ANKI DECK NOT CHECKED: <reason>. These cards may duplicate existing ones.**` as the first line of the reply that prints the cards and repeat that warning without the bold markers at the top of every approval question.
 
 ## Translation Source Ranking
 
 - Rank translation sources from most to least trusted in this order:
-  1. Translator: run `just cards-lookup <German words>` once with every entry's German words and weigh its candidates by confidence and back-translations; stop and show the error if it fails.
+  1. Translator: run `just cards lookup <German words>` once with every entry's German words and weigh its candidates by confidence and back-translations; stop and show the error if it fails.
   2. Online searches, all issued in parallel in one turn.
   3. Your own validated memory.
   4. The user's notes and any card text in the input, always only suggestions.

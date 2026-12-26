@@ -20,17 +20,5 @@ setup:
 duden word *options:
     @uv run duden "$@"
 
-cards-list:
-    @uv run python -m scripts.suggest_anki_cards_cli list
-
-cards-lookup *words:
-    @uv run --env-file .env python -m scripts.suggest_anki_cards_cli lookup "$@"
-
-cards-find *searches:
-    @uv run --env-file .env python -m scripts.suggest_anki_cards_cli find "$@"
-
-cards-sync:
-    @uv run --env-file .env python -m scripts.suggest_anki_cards_cli sync
-
-cards-build json:
-    @uv run python -m scripts.suggest_anki_cards_cli build "$1"
+cards command *inputs:
+    @uv run --env-file .env python -m scripts.suggest_anki_cards_cli "$@"
