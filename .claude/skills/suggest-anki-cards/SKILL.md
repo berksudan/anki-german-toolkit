@@ -116,8 +116,8 @@ Category abbreviations the input may use:
 
 ## Category Names
 
-- Create or rename a category in `CardCategory` and `CATEGORY_TO_FORMAT` in `scripts/shared.py`, never only in a drafted card.
-- Name no specific category in a rule added to this skill; describe the cards it covers by what they test, since `list` is the only source of category names and a rename would leave a named rule stale.
+- Create or rename a category in `CardCategory` and `CATEGORY_TO_FORMAT` in `scripts/shared.py`, never only in a drafted card, and after a rename update every mention of the old name in the repository's tracked files.
+- Describe the cards a rule in this skill covers by what they test, so the rule also applies to categories added later, and name a category only when the rule is about that category itself.
 - Write a category name as upper-case German grammar terms with umlauts kept, leading with the term that lets a learner tell the category apart from every other one at a glance, e.g. `KOLLOKATION VERB`.
 - Choose a new category and its name by what its cards test, never by treating an existing category as precedent or reusing its words or pattern for consistency.
 - Pick the precise grammar term over a word with an everyday meaning, e.g. `ADVERBIALE ANGABE` over `ANGABE`.
