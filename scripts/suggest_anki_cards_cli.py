@@ -113,8 +113,8 @@ def _dispatch_command_from_cli() -> None:
             "(needs the variables from `.env`). "
             "`sync`: sync the Anki collection with AnkiWeb, starting and "
             "closing the Anki app like `find` (needs the variables from `.env`). "
-            "`open`: start the Anki app when it isn't running and leave it open, "
-            "so the `find` and `sync` calls after it reuse it. "
+            "`open`: start the Anki app minimized when it isn't running and leave "
+            "it open, so the `find` and `sync` calls after it reuse it. "
             "`close`: close the Anki app only when this tool started it."
         )
     )
