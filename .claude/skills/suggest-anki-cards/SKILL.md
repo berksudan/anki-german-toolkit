@@ -23,25 +23,16 @@ Category abbreviations the input may use:
 
 !`just cards list`
 
+## Card Suggestion Workflow
+
 1. Work from the `list` output above for categories, formats, separators and suffix tags; never work from memory.
 2. Check the Anki deck for every input entry on every run, before asking about categories or drafting, following `Anki Deck Check`.
 3. For each input entry, use the categories the input names; when it names none, or names `QUIZFRAGE` for a fact another category can test, ask with one multi-select `AskUserQuestion` question per entry, quoting that entry's whole input line verbatim in the question and keeping its header from reading as part of another entry, offering up to 4 categories whose example shows the entry fits, with `QUIZFRAGE` only as a last resort per `QUIZFRAGE Card Selection and Wording`.
-4. Draft one card per selected category:
-   - Base every German word, article, plural, form, sense and grammar fact on a card, and every German use a step relies on, on standard German (Hochdeutsch) as used in Germany, leaving out Austrian, Swiss, regional and dialect variants, such as those `just duden` labels `österreichisch`, `schweizerisch` or `süddeutsch`.
+4. Draft one card per selected category, following `Card Text Conventions`:
    - When an input entry exists only as an Austrian, Swiss, regional or dialect variant, say so and suggest the word used in Germany instead of drafting its cards.
-   - Shape each card like its category's example, in plain text without HTML tags such as `<br>` unless the example has them.
-   - Write German nouns on a card with their definite article unless the card tests it, and separable verb infinitives with `*`, e.g. `ab*holen`.
-   - On the German term of a translation card (a category starting with `DEU → ENG`), write the case a preposition governs after the preposition and a space as `+ Akk.`, `+ Dat.` or `+ Gen.`, e.g. `sich wehren gegen + Akk.`, even when the input writes it another way, such as `(+A)` or `(+D)`.
-   - Start every parenthesis that holds examples on a card with the abbreviation for “for example” in the language of those examples, `z. B.` for German and `e.g.` for English, so they never read as part of the answer, e.g. `IRGEND- (z. B. irgendjemand, irgendetwas)`.
    - Draft a `QUIZFRAGE` card following `QUIZFRAGE Card Selection and Wording`.
    - Draft a two-part connector, such as `je … desto`, as one card per part, writing on each front the part followed by `(IN <whole connector>)`, e.g. `je (IN je … desto)` and `desto (IN je … desto)`.
-5. Draft each English translation as its own card, e.g. `a` → `b` and `a` → `c`, and apply these rules to each:
-   - Synthesize the best translation from every source in `Translation Source Ranking`, trusting them in that ranking's order without discarding a lower source just because a higher one has an answer.
-   - Use the shortest common equivalent that translates back to this German word, not to a near-synonym, in US spelling, e.g. `to organize`, not `to organise`. If the meaning depends on context, add one card per common sense, as few as cover them.
-   - Start verbs with `to`, and mark `[adj]` or `[adv]` on both the German word and the translation, e.g. `witzig [adj]` → `witty [adj]`. Mark `[pl]` on a term that is grammatically plural and `[sg]` on a term that looks plural but is singular, judging the German word and the translation each on its own, e.g. `die Möbel [pl]` → `furniture` and `die Nachricht` → `news [sg]`. For a person noun that has both a male and a female form, mark `[m.]` or `[f.]` on the translation, and also on the German word when its form is the same for both genders, e.g. `Prominente [f.]` → `celebrity [f.]` but `Richterin` → `judge [f.]`. The translation's `sth.`/`sb.` must match the German word's `etw.`/`jmdn.`/`jmdm.`/`jmds.`, e.g. `etw. ab*geben` → `to submit sth.`; leave out senses that don't.
-   - Put a German suffix tag at the end of the German term and an English suffix tag at the end of the English term, as `list` assigns them, e.g. `gekommen [part.II]` → `come [pp]`.
-   - Read each translation also as the question of the `ENG → DEU` card that `scripts/deu_to_eng_card_adder.py` later makes from it, merging the German terms of every translation with the exact same English string, suffix tags, `(e.g. …)` and `(i.e. …)` included. If that question, whichever source the translation came from, could still lead to another common German word or sense, one that isn't interchangeable with this German term in the card's sense, checking every common German translation of that English string and counting a word as interchangeable only when it fits every common use of this German term in that sense, add `(e.g. …)` usage examples and/or the fewest of the suffix tags `list` prints (such as `[noun]`, never a made-up `[…]` tag) until it can't, picking ones this German term fits and the other one doesn't, without repeating the translation; use an `(i.e. …)` gloss instead of examples when no short example shows the sense, and add no example, gloss or tag against another word that none of them rules out.
-   - Word each `(e.g. …)` usage example as a typical object, subject or complement of the English translation in the card's sense, taken from that sense's common German uses, in common English words a learner knows, and continuing the translation's own construction, e.g. `to assign sb. (e.g. to a task)`, `equipment (e.g. of a car)`.
+5. Draft each English translation as its own card, e.g. `a` → `b` and `a` → `c`, following `English Translation Wording` and `Translation Disambiguation`.
 6. Verify the cards:
    - Verify that every card is factually correct as a whole, including each suffix tag, `(e.g. …)` usage example and `(i.e. …)` gloss, which must hold for the German term in the sense and word class the card tests even when added to satisfy another rule; fix and recheck until a full pass finds nothing off.
    - Check each German word's article, plural, forms and senses against `just duden <word>`, passing the bare word without article or `*`; when it lists several matching words, rerun with `-r <n>` for each one the card could mean, e.g. `just duden Regen -r 1`.
@@ -75,6 +66,43 @@ Category abbreviations the input may use:
 - Only read from the deck during `Anki Deck Check`; change existing cards only when the user asks for it.
 - When `just cards find` fails, read its error, fix the cause and retry, and then try every other way to read the deck that `AGENTS.md` describes, such as starting the app and calling AnkiConnect directly, closing any app you started yourself afterwards.
 - Continue without the deck check only after every way to read the deck has failed, and then put `**⚠️ ANKI DECK NOT CHECKED: <reason>. These cards may duplicate existing ones.**` as the first line of the reply that prints the cards and repeat that warning without the bold markers at the top of every approval question.
+
+## Card Text Conventions
+
+- Base every German word, article, plural, form, sense and grammar fact on a card, and every German use a step relies on, on standard German (Hochdeutsch) as used in Germany, leaving out Austrian, Swiss, regional and dialect variants, such as those `just duden` labels `österreichisch`, `schweizerisch` or `süddeutsch`.
+- Shape each card like its category's example, in plain text without HTML tags such as `<br>` unless the example has them.
+- Write German nouns on a card with their definite article unless the card tests it, and separable verb infinitives with `*`, e.g. `ab*holen`.
+- On the German term of a translation card (a category starting with `DEU → ENG`), write the case a preposition governs after the preposition and a space as `+ Akk.`, `+ Dat.` or `+ Gen.`, e.g. `sich wehren gegen + Akk.`, even when the input writes it another way, such as `(+A)` or `(+D)`.
+- Start every parenthesis that holds examples on a card with the abbreviation for “for example” in the language of those examples, `z. B.` for German and `e.g.` for English, so they never read as part of the answer, e.g. `IRGEND- (z. B. irgendjemand, irgendetwas)`.
+
+## English Translation Wording
+
+- Synthesize the best translation from every source in `Translation Source Ranking`, trusting them in that ranking's order without discarding a lower source just because a higher one has an answer.
+- Use the shortest common equivalent that translates back to this German word, not to a near-synonym, in US spelling, e.g. `to organize`, not `to organise`. If the meaning depends on context, add one card per common sense, as few as cover them.
+- Start verbs with `to`, and mark `[adj]` or `[adv]` on both the German word and the translation, e.g. `witzig [adj]` → `witty [adj]`.
+- Mark `[pl]` on a term that is grammatically plural and `[sg]` on a term that looks plural but is singular, judging the German word and the translation each on its own, e.g. `die Möbel [pl]` → `furniture` and `die Nachricht` → `news [sg]`.
+- For a person noun that has both a male and a female form, mark `[m.]` or `[f.]` on the translation, and also on the German word when its form is the same for both genders, e.g. `Prominente [f.]` → `celebrity [f.]` but `Richterin` → `judge [f.]`.
+- Match the translation's `sth.`/`sb.` to the German word's `etw.`/`jmdn.`/`jmdm.`/`jmds.`, e.g. `etw. ab*geben` → `to submit sth.`; leave out senses whose placeholders don't match.
+- Put a German suffix tag at the end of the German term and an English suffix tag at the end of the English term, as `list` assigns them, e.g. `gekommen [part.II]` → `come [pp]`.
+
+## Translation Disambiguation
+
+### Translation Ambiguity Check
+
+- Read each English translation, whichever source it came from, also as the question of the `ENG → DEU` card that `scripts/deu_to_eng_card_adder.py` later makes from it, merging the German terms of every translation with the exact same English string, suffix tags, `(e.g. …)` and `(i.e. …)` included.
+- Treat an English translation as ambiguous when its `ENG → DEU` question could also lead to another common German word or sense that isn't interchangeable with this German term in the card's sense, checking every common German translation of that English string.
+- Count another German word as interchangeable only when it fits every common use of this German term in the card's sense.
+- Make an ambiguous translation unambiguous with an `(e.g. …)` usage example and/or the fewest of the suffix tags `list` prints (such as `[noun]`, never a made-up `[…]` tag), picking ones this German term fits and the other one doesn't.
+- Use an `(i.e. …)` gloss instead of a usage example when no example that follows `Translation Usage Example Choice` shows the sense.
+- Add no usage example, gloss or tag against another German word that none of them rules out.
+
+### Translation Usage Example Choice
+
+- Take each `(e.g. …)` usage example from the common German uses of the card's sense, as a typical object, subject, complement or modifier of the English translation, never from an invented situation, e.g. `waste (e.g. from the kitchen)` for `der Abfall`, after `Küchenabfälle`.
+- When several usage examples rule out the other German word, pick one from everyday life that a learner pictures at once over a technical or specialist one, however common that one is, e.g. `waste (e.g. from the kitchen)` rather than `waste (e.g. radioactive)`; among everyday ones, pick the most typical, then the shortest.
+- Give a translation one usage example of at most four common English words a learner knows, adding a second only when no single one rules out every other German word that examples can rule out.
+- Word a usage example so it combines with the translation into natural English, e.g. `to assign sb. (e.g. to a task)`, `equipment (e.g. of a car)`.
+- Keep hints at the German term out of a usage example or `(i.e. …)` gloss, so the card tests recall: don't repeat the translation, and don't use an English cognate or literal translation of any part of the German term.
 
 ## Translation Source Ranking
 
