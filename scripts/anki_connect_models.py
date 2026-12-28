@@ -51,9 +51,15 @@ class NotesInfoReply(pydantic.BaseModel):
     result: tuple[NoteInfo, ...]
 
 
+class RpcErrorDetails(pydantic.BaseModel):
+    model_config = pydantic.ConfigDict(frozen=True)
+    type: str
+
+
 class RpcError(pydantic.BaseModel):
     model_config = pydantic.ConfigDict(frozen=True)
     message: str
+    data: RpcErrorDetails | None = None
 
 
 class RpcReply(pydantic.BaseModel):

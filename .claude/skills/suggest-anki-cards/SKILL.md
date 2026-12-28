@@ -59,12 +59,14 @@ Category abbreviations the input may use:
 
 ## Anki Deck Check
 
-- Search the deck with one `just cards find <search>...` call holding one quoted search per input entry; the command starts the Anki app when it isn't running and then closes it again, and leaves an app that was already open running.
+- Run `just cards open` before the run's first `just cards sync` or `just cards find`, so the Anki app starts at most once and every later deck command reuses it.
+- Run `just cards close` once the drafted cards need no further deck search, before asking for approval or ending the run without cards, even when a deck command failed, so the Anki app doesn't stay open while the user decides; it leaves an app the user opened running.
+- Search the deck for all input entries with one `just cards find <search>...` call holding one quoted search per entry.
 - Match each German word in a deck search by its stem between `*` wildcards, joining its related forms with ` or `, and for a separable verb also the form with its `*` escaped, e.g. `'*aufreg* or *aufgeregt* or *auf\*reg*'`.
 - Draft no card whose tested fact an existing card already covers, whatever that card's exact front or category; name the existing card to the user instead.
 - When an existing card has the same front as a drafted card but lacks part of its back, print the existing card with its proposed new front and back as an update, together with every reverse card whose text the update makes stale, and keep the drafted card out of the `build` input, since a second card with that front would be a duplicate.
 - Only read from the deck during `Anki Deck Check`; change existing cards only when the user asks for it.
-- When `just cards find` fails, read its error, fix the cause and retry, and then try every other way to read the deck that `AGENTS.md` describes, such as starting the app and calling AnkiConnect directly, closing any app you started yourself afterwards.
+- When `just cards find` fails, read its error, fix the cause and retry, and then try every other way to read the deck that `AGENTS.md` describes, such as calling AnkiConnect directly while the app is open.
 - Continue without the deck check only after every way to read the deck has failed, and then put `**⚠️ ANKI DECK NOT CHECKED: <reason>. These cards may duplicate existing ones.**` as the first line of the reply that prints the cards and repeat that warning without the bold markers at the top of every approval question.
 
 ## Card Text Conventions

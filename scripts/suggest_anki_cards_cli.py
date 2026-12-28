@@ -5,7 +5,11 @@ import typing
 
 import pydantic
 
-from scripts.anki_app import keep_anki_app_open
+from scripts.anki_app import (
+    close_anki_app_if_started_by_toolkit,
+    keep_anki_app_open,
+    start_anki_app_if_closed,
+)
 from scripts.anki_connect_client import AnkiConnectClient
 from scripts.card_draft import DRAFT_CARD_CHECKS_DESCRIPTION, DraftCard
 from scripts.shared import (
@@ -26,6 +30,8 @@ class _Command(enum.Enum):
     FIND = "find"
     LOOKUP = "lookup"
     SYNC = "sync"
+    OPEN = "open"
+    CLOSE = "close"
 
 
 def _print_suggestible_categories() -> None:
@@ -70,6 +76,20 @@ def _sync_anki_collection() -> None:
     print("Synced with AnkiWeb")
 
 
+def _open_anki_app() -> None:
+    if start_anki_app_if_closed():
+        print("Started the Anki app")
+    else:
+        print("The Anki app was already open")
+
+
+def _close_anki_app() -> None:
+    if close_anki_app_if_started_by_toolkit():
+        print("Closed the Anki app")
+    else:
+        print("Nothing to close: no Anki app started by this tool is running")
+
+
 def _dispatch_command_from_cli() -> None:
     parser = argparse.ArgumentParser(
         description=(
@@ -92,7 +112,10 @@ def _dispatch_command_from_cli() -> None:
             "German word is the most frequent back-translation, that word "
             "(needs the variables from `.env`). "
             "`sync`: sync the Anki collection with AnkiWeb, starting and "
-            "closing the Anki app like `find` (needs the variables from `.env`)."
+            "closing the Anki app like `find` (needs the variables from `.env`). "
+            "`open`: start the Anki app when it isn't running and leave it open, "
+            "so the `find` and `sync` calls after it reuse it. "
+            "`close`: close the Anki app only when this tool started it."
         )
     )
     parser.add_argument("command", choices=[command.value for command in _Command])
@@ -110,6 +133,10 @@ def _dispatch_command_from_cli() -> None:
             print_translation_suggestions(german_words=arguments.inputs)
         case _Command.SYNC:
             _sync_anki_collection()
+        case _Command.OPEN:
+            _open_anki_app()
+        case _Command.CLOSE:
+            _close_anki_app()
         case unreachable:
             typing.assert_never(unreachable)
 
