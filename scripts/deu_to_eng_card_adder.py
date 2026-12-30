@@ -5,7 +5,13 @@ import pprint
 import typing
 
 from scripts.anki_connect_client import AnkiConnectClient
-from scripts.shared import TRANSLATION_SEPARATOR, AnkiCard, CardCategory
+from scripts.shared import (
+    NO_SINGULAR,
+    TRANSLATION_SEPARATOR,
+    AnkiCard,
+    CardCategory,
+    SuffixTag,
+)
 
 _OUTPUT_FILE_DELIMITER = ";"
 _OUTPUT_FILEPATH = pathlib.Path("output/upserted_translations.csv")
@@ -44,7 +50,14 @@ def _fetch_deu_to_eng_pairs(*, cards: list[AnkiCard]) -> list[_TranslationPair]:
                     pair = _TranslationPair(deu=deu_word, eng=eng_word)
                     deu_to_eng_pairs.append(pair)
             case CardCategory.DEU_TO_ENG_ARTIKEL_PLURAL:
-                eng_words_part, deu_word, _ = _split_strict(card.back, delimiter=", ")
+                eng_words_part, singular, plural = _split_strict(
+                    card.back, delimiter=", "
+                )
+                deu_word = (
+                    f"{plural} {SuffixTag.PLURAL.value.text}"
+                    if singular == NO_SINGULAR
+                    else singular
+                )
                 for eng_word in _split_strict(
                     eng_words_part, delimiter=TRANSLATION_SEPARATOR
                 ):
