@@ -76,6 +76,7 @@ Category abbreviations the input may use:
 - Widen a card instead of adding an exception to it: when its front would need words that rule out an answer just as correct for the fact it tests, put that answer on the back too, joined by the translation separator, and word the front to fit every answer on the back, e.g. `Welche ZWEI Präpositionen bedeuten "because of" (mit Genitiv)?` → `AUFGRUND | WEGEN`, not `Welche Präposition (NICHT aufgrund) bedeutet "because of"?` → `WEGEN`.
 - Write German nouns on a card with their definite article unless the card tests it, and separable verb infinitives with `*`, e.g. `ab*holen`.
 - On the German term of a translation card (a category starting with `DEU → ENG`), write the case a preposition governs after the preposition and a space as `+ Akk.`, `+ Dat.` or `+ Gen.`, e.g. `sich wehren gegen + Akk.`, even when the input writes it another way, such as `(+A)` or `(+D)`.
+- Give each object on a card one placeholder, for either a person or a thing, never both as alternatives such as `jmdn./etw.` or `sb./sth.`; when both are in common use, draft one card for each, even when the input combines them, e.g. `jmdn. aus*beuten` → `to exploit sb.` and `etw. aus*beuten` → `to exploit sth.`.
 - Start every parenthesis that holds examples on a card with the abbreviation for “for example” in the language of those examples, `z. B.` for German and `e.g.` for English, so they never read as part of the answer, e.g. `IRGEND- (z. B. irgendjemand, irgendetwas)`.
 
 ## English Translation Wording
