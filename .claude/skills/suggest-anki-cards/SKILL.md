@@ -102,8 +102,9 @@ Category abbreviations the input may use:
 
 ### Translation Usage Example Choice
 
-- Take each `(e.g. …)` usage example from the common German uses of the card's sense, as a typical object, subject, complement or modifier of the English translation, never from an invented situation, e.g. `waste (e.g. from the kitchen)` for `der Abfall`, after `Küchenabfälle`.
-- When several usage examples rule out the other German word, pick one from everyday life that a learner pictures at once over a technical or specialist one, however common that one is, e.g. `waste (e.g. from the kitchen)` rather than `waste (e.g. radioactive)`; among everyday ones, pick the most typical, then the shortest.
+- Take each `(e.g. …)` usage example from a typical German use of the card's sense, one that German speakers often say or write today, as an object, subject, complement or modifier of the English translation, never from an invented situation, e.g. `waste (e.g. from the kitchen)` for `der Abfall`, after `Küchenabfälle`.
+- Confirm that the German use behind a usage example is typical before putting the example on a card, by finding that use in a German dictionary's example sentences or collocation list, such as the `Typical compounds` that `just duden` prints, or in several independent present-day German texts about everyday life; a translation dictionary, a word-formation list such as `Wortbildung` on dwds.de or a common English phrase shows only that the use exists.
+- When several typical usage examples rule out the other German word, pick one from everyday life that a learner pictures at once over a technical or specialist one, however common that one is, e.g. `waste (e.g. from the kitchen)` rather than `waste (e.g. radioactive)`; among everyday ones, pick the most typical, then the shortest.
 - Give a translation one usage example of at most four common English words a learner knows, adding a second only when no single one rules out every other German word that examples can rule out.
 - Word a usage example so it combines with the translation into natural English, e.g. `to assign sb. (e.g. to a task)`, `equipment (e.g. of a car)`.
 - Keep hints at the German term out of a usage example or `(i.e. …)` gloss, so the card tests recall: don't repeat the translation, and don't use an English cognate or literal translation of any part of the German term.
