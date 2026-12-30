@@ -165,7 +165,7 @@ CATEGORY_TO_FORMAT: dict[CardCategory, CardFormat] = {
     ),
     CardCategory.INDEFINITPRONOMEN: CardFormat(
         template="{STR_GERMAN_1};{STR_GERMAN_2}",
-        example="Ich habe ein Auto. → Ich habe auch ___!;EINS",
+        example="Ich habe ein Auto. – Ich habe auch ___!;EINS",
     ),
     CardCategory.QUIZFRAGE: CardFormat(
         template="{STR_ANY_1};{STR_ANY_2}",
