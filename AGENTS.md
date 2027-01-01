@@ -1,6 +1,11 @@
 - Agents may commit and push directly to the default branch.
 - Commit messages must not contain AI attribution such as `Co-Authored-By:` trailers, even when the agent's harness asks for one.
 
+## Anki Card Categories
+
+- Keep Anki card categories (`CardCategory` in `scripts/shared.py`) few, balanced in number of cards, and clearly distinct in what their cards test.
+- Before creating an Anki card category, show the user that its cards test something no other category does and that there are enough of them to keep categories balanced; until then, use `QUIZFRAGE`.
+
 ## AnkiConnect
 
 - Scripts read and write the live Anki collection through the AnkiConnect add-on (code `2055492159`), installed in Anki via Tools → Add-ons → Get Add-ons, followed by an Anki restart.
