@@ -79,6 +79,7 @@ Category abbreviations the input may use:
 - On the German term of a translation card (a category starting with `DEU → ENG`), write the case a preposition governs after the preposition and a space as `+ Akk.`, `+ Dat.` or `+ Gen.`, e.g. `sich wehren gegen + Akk.`, even when the input writes it another way, such as `(+A)` or `(+D)`.
 - Give each object on a card one placeholder, for either a person or a thing, never both as alternatives such as `jmdn./etw.` or `sb./sth.`; when both are in common use, draft one card for each, even when the input combines them, e.g. `jmdn. aus*beuten` → `to exploit sb.` and `etw. aus*beuten` → `to exploit sth.`.
 - Start every parenthesis that holds examples on a card with the abbreviation for “for example” in the language of those examples, `z. B.` for German and `e.g.` for English, so they never read as part of the answer, e.g. `IRGEND- (z. B. irgendjemand, irgendetwas)`.
+- Choose each example on a new or existing card from at least three candidates, giving ones from the conversation no preference; keep the typical, easy one that shows the tested fact most clearly, and tell the user the runner-up and why it lost.
 
 ## English Translation Wording
 
