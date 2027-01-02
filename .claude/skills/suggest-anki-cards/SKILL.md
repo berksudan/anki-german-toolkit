@@ -46,8 +46,9 @@ Category abbreviations the input may use:
    - Run `Translation Usage Test` on each translation, replacing one that fails with one that passes.
    - Leave the format checks that `just cards check-drafts --help` lists to `just cards check-drafts` rather than rechecking them here.
 7. Merge each entry's translation cards of one category with the translation separator into `a` → `b | c`.
-8. Trim each merged card to the fewest translations that cover the German word's common senses:
-   - Keep one translation per sense, at most two in total; keep more only when each extra one names a sense no other kept translation covers.
+8. Trim each merged card to the most common senses, with one translation per sense and at most two per card:
+   - Prefer moving a common sense tied to a specific expression or noun to its own card with that phrase on the front, e.g. `ein Medikament ab*setzen` → `to stop taking a medication`.
+   - Keep a third translation only when its sense is as common as the other two and fits no card of its own.
    - Before choosing the translation for a sense, list every translation that any source in `Translation Source Ranking` gives for that sense; from that list, keep the everyday word over a formal or technical one, then the translation the highest-ranked source confirms, then the one the most sources confirm.
    - Replace a translation rarely used in everyday English with an everyday word for the same sense that passes `Translation Usage Test`, keeping the rare one only when no such everyday word exists.
    - On the trimmed card, keep an `[adj]` or `[adv]` tag on the German term only when every remaining translation carries it; otherwise drop that tag from the German term and every translation, and tell the senses apart with `(e.g. …)` usage examples or `(i.e. …)` glosses instead.
@@ -89,7 +90,7 @@ Category abbreviations the input may use:
 ## English Translation Wording
 
 - Synthesize the best translation from every source in `Translation Source Ranking`, trusting them in that ranking's order without discarding a lower source just because a higher one has an answer.
-- Use the shortest common equivalent that translates back to this German word, not to a near-synonym, in US spelling, e.g. `to organize`, not `to organise`. If the meaning depends on context, add one card per common sense, as few as cover them.
+- Use the shortest common equivalent that translates back to this German word, not to a near-synonym, in US spelling, e.g. `to organize`, not `to organise`. If the meaning depends on context, draft one translation per common sense.
 - Start verbs with `to`, and mark `[adj]` or `[adv]` on both the German word and the translation, e.g. `witzig [adj]` → `witty [adj]`.
 - Mark `[pl]` on a term that is grammatically plural and `[sg]` on a term that looks plural but is singular, judging the German word and the translation each on its own, e.g. `die Möbel [pl]` → `furniture` and `die Nachricht` → `news [sg]`.
 - For a person noun that has both a male and a female form, mark `[m.]` or `[f.]` on the translation, and also on the German word when its form is the same for both genders, e.g. `Prominente [f.]` → `celebrity [f.]` but `Richterin` → `judge [f.]`.
