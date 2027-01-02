@@ -11,6 +11,7 @@ from scripts.shared import (
     NO_PREPOSITION,
     TRANSLATION_SEPARATOR,
     AnkiCard,
+    PassiversatzForm,
     SuffixTag,
     SuffixTagLanguage,
 )
@@ -25,6 +26,7 @@ def _print_card_formats() -> None:
     print(f"Translation separator: {TRANSLATION_SEPARATOR!r}")
     print(f"{{OPTIONAL_PLURAL}} for a noun without a plural: {NO_PLURAL!r}")
     print(f"{{PREPOSITION}} for a case without a preposition: {NO_PREPOSITION!r}")
+    print(f"{{PASSIVERSATZ_FORM}} options: {', '.join(PassiversatzForm)}")
     for language in SuffixTagLanguage:
         tags = ", ".join(
             tag.value.text for tag in SuffixTag if tag.value.language is language

@@ -37,6 +37,7 @@ class CardCategory(enum.StrEnum):
     )
     LOKALE_PRAEPOSITION_BEDEUTUNG = "LOKALE PRÄPOSITION BEDEUTUNG"
     LUECKENSATZ_PRAEPOSITION = "LÜCKENSATZ PRÄPOSITION"
+    PASSIVERSATZ = "PASSIVERSATZ"
     PRAEPOSITIONALERGAENZUNG_AKK_DATIV = "PRÄPOSITIONALERGÄNZUNG (AKKUSATIV/DATIV)"
     PRAEPOSITION_REKTION = "PRÄPOSITION REKTION"
     PRAETERITUM_HAT_IST_PERFEKT = "PRÄTERITUM ⋀ HAT/IST + PERFEKT"
@@ -45,6 +46,13 @@ class CardCategory(enum.StrEnum):
     SUFFIX_ARTIKEL_MIT_AUSNAHMEN = "SUFFIX-ARTIKEL (MIT AUSNAHMEN)"
     TEMPORALE_PRAEPOSITION_BEDEUTUNG = "TEMPORALE PRÄPOSITION BEDEUTUNG"
     VERB_ADJEKTIVBILDUNG = "VERB ADJEKTIVBILDUNG (-BAR/-LICH/-ABEL)"
+
+
+class PassiversatzForm(enum.StrEnum):
+    BAR_LICH_ABEL = "-BAR/-LICH/-ABEL"
+    MAN = "MAN"
+    SEIN_ZU = "SEIN + ZU"
+    SICH_LASSEN = "SICH LASSEN"
 
 
 class SuffixTagLanguage(enum.Enum):
@@ -188,6 +196,10 @@ CATEGORY_TO_FORMAT: dict[CardCategory, CardFormat] = {
         example="lösen;lösbar | löslich",
         back_alternatives=BackAlternatives.JOINED_BY_TRANSLATION_SEPARATOR,
     ),
+    CardCategory.PASSIVERSATZ: CardFormat(
+        template="(mit {PASSIVERSATZ_FORM}) {STR_GERMAN_1};{STR_GERMAN_2}",
+        example="(mit SEIN + ZU) Der Antrag muss ausgefüllt werden.;Der Antrag IST AUSZUFÜLLEN.",
+    ),
 }
 
 
@@ -215,6 +227,17 @@ class AnkiCard(pydantic.BaseModel):
         if html.unescape(text) != text:
             raise ValueError("HTML entity in card text", text)
         return text
+
+    @pydantic.field_validator("front")
+    @classmethod
+    def _validate_passiversatz_form(cls, front: str) -> str:
+        category_prefix = f"{CardCategory.PASSIVERSATZ}: "
+        allowed_starts = tuple(
+            f"{category_prefix}(mit {form}) " for form in PassiversatzForm
+        )
+        if front.startswith(category_prefix) and not front.startswith(allowed_starts):
+            raise ValueError("front must start with one of", allowed_starts, front)
+        return front
 
     @functools.cached_property
     def to_str(self) -> str:

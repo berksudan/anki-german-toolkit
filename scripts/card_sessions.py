@@ -13,6 +13,7 @@ from scripts.shared import (
     AnkiCard,
     CardCategory,
     ColorCode,
+    PassiversatzForm,
 )
 
 
@@ -215,6 +216,9 @@ def _resolve_token(token: str) -> str | None:
 
         case "PREPOSITION":
             return _enter_from_options(_Preposition)
+
+        case "PASSIVERSATZ_FORM":
+            return _enter_from_options(PassiversatzForm)
 
         case "OPTIONAL_PLURAL":
             sel = input("   > Does this word have a plural form? (Y/n): ").lower()
