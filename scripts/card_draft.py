@@ -22,7 +22,7 @@ _GERMAN_PLACEHOLDERS_BY_ENGLISH_PLACEHOLDER: dict[str, tuple[str, ...]] = {
 }
 _SEPARABLE_VERB_MARKER = "*"
 DRAFT_CARD_CHECKS_DESCRIPTION = (
-    "its category's `front;back` format, the `[…]` suffix tags `list` prints "
+    "its category's `front;back` format, the `[…]` suffix tags `show-formats` prints "
     "with the terms they follow, and, for each "
     f"`{{{_ENGLISH_TRANSLATIONS_FIELD}}}` translation, ignoring `(e.g. …)` "
     "usage examples and `(i.e. …)` glosses, matching "

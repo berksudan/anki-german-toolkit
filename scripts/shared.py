@@ -195,9 +195,7 @@ class ColorCode(enum.StrEnum):
     BACK_CYAN = "\x1b[46m"
     BACK_YELLOW = "\x1b[43m"
     FORE_BLACK = "\x1b[30m"
-    FORE_MAGENTA = "\x1b[35m"
     FORE_RED = "\x1b[31m"
-    FORE_YELLOW = "\x1b[33m"
     STYLE_RESET_ALL = "\x1b[0m"
 
     @classmethod

@@ -14,7 +14,7 @@ from scripts.shared import (
 )
 
 _OUTPUT_FILE_DELIMITER = ";"
-_OUTPUT_FILEPATH = pathlib.Path("output/upserted_translations.csv")
+OUTPUT_FILEPATH = pathlib.Path("output/upserted_translations.csv")
 
 
 @dataclasses.dataclass(frozen=True, kw_only=True)
@@ -113,6 +113,7 @@ def _write_upserted_translation_pairs(
         print("[INFO] No unique deu_to_eng_pairs found, translations are up-to-date.")
         return
 
+    output_filepath.parent.mkdir(parents=True, exist_ok=True)
     with output_filepath.open("w", encoding="utf-8") as fp:
         for eng_word, deu_eng_pairs in unique_deu_to_eng_pairs_by_eng.items():
             all_pairs_per_eng_word = deu_eng_pairs + eng_to_eng_deu_pairs.get(
@@ -124,9 +125,13 @@ def _write_upserted_translation_pairs(
             fp.write(
                 f"{CardCategory.ENG_TO_DEU}: {eng_word}{output_file_delimiter}{deu_words}\n"
             )
+    print(
+        f"[INFO] Wrote `{len(unique_deu_to_eng_pairs_by_eng)}` cards to "
+        f"`{output_filepath}`, import them in Anki."
+    )
 
 
-def run_deu_to_eng_card_adder() -> None:
+def write_upserted_reverse_cards() -> None:
     anki_cards: list[AnkiCard] = _load_cards()
     deu_to_eng_pairs: list[_TranslationPair] = _fetch_deu_to_eng_pairs(cards=anki_cards)
     eng_to_deu_pairs: list[_TranslationPair] = _fetch_eng_to_deu_pairs(cards=anki_cards)
@@ -139,11 +144,7 @@ def run_deu_to_eng_card_adder() -> None:
 
     _write_upserted_translation_pairs(
         output_file_delimiter=_OUTPUT_FILE_DELIMITER,
-        output_filepath=_OUTPUT_FILEPATH,
+        output_filepath=OUTPUT_FILEPATH,
         deu_to_eng_pairs=deu_to_eng_pairs,
         eng_to_deu_pairs=eng_to_deu_pairs,
     )
-
-
-if __name__ == "__main__":
-    run_deu_to_eng_card_adder()

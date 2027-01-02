@@ -2,10 +2,7 @@ import collections.abc
 import contextlib
 import dataclasses
 import enum
-import pathlib
 import re
-import time
-import typing
 
 from scripts.anki_card_editor import edit_card_in_anki
 from scripts.anki_connect_client import AnkiConnectClient
@@ -37,12 +34,6 @@ class _Preposition(enum.StrEnum):
     VON = "VON"
     VOR = "VOR"
     ZU = "ZU"
-
-
-class _SessionMode(enum.StrEnum):
-    ANKI_CONNECT = "ankiconnect"
-    EDIT = "edit"
-    FILE = "file"
 
 
 class _Artikel(enum.StrEnum):
@@ -261,49 +252,6 @@ def _build_new_card() -> AnkiCard:
     return AnkiCard(front=f"{category}: {front_without_category}", back=back)
 
 
-def _check_initial_file_content(filepath: pathlib.Path) -> None:
-    if not filepath.exists():
-        return
-
-    with filepath.open(mode="r", encoding="utf-8") as fp:
-        lines = fp.readlines()
-    if not lines:
-        file_content_str = ColorCode.block(ColorCode.FORE_MAGENTA, text="<EMPTY>")
-        print(f"[INFO] INITIAL FILE CONTENT: {file_content_str}")
-        return
-    non_empty_lines = [
-        f"[{str(i).zfill(2)}] {ln.rstrip()}" for i, ln in enumerate(lines) if ln.strip()
-    ]
-    file_content_str = ColorCode.block(
-        ColorCode.FORE_MAGENTA, text="\n".join(non_empty_lines)
-    )
-    print(f"[INFO] INITIAL FILE CONTENT:\n{file_content_str}")
-    selection = input("> Do you want to erase the file content? (y/N)?:")
-    if selection.lower() == "y":
-        filepath.write_text("", encoding="utf-8")
-        print("[INFO] File content deleted!")
-        time.sleep(1.5)
-
-
-def _write_cards_to_file(filepath: pathlib.Path) -> None:
-    _check_initial_file_content(filepath=filepath)
-    while True:
-        try:
-            with open(filepath, "a+", encoding="utf-8") as fp:
-                new_card: AnkiCard = _build_new_card()
-                print(f"[INFO] `{new_card.to_colored_str=}`")
-                fp.write(new_card.to_str + "\n")
-        except KeyboardInterrupt as e:
-            print(f"\n> Got: {e}, exiting..")
-            break
-
-        with open(filepath, "r", encoding="utf-8") as fp:
-            print(f"> CURRENT FILE CONTENT:{ColorCode.FORE_YELLOW}", end="")
-            for line in fp:
-                print("\n  > " + line[:-1], end="")
-            print(ColorCode.STYLE_RESET_ALL)
-
-
 def _add_card_to_anki(*, anki_connect_client: AnkiConnectClient) -> None:
     new_card: AnkiCard = _build_new_card()
     anki_connect_client.add_card(card=new_card)
@@ -329,28 +277,15 @@ def _open_synced_anki_session() -> collections.abc.Generator[AnkiConnectClient]:
         print("[INFO] Synced Anki with AnkiWeb.")
 
 
-def anki_deutsch_adder() -> None:
-    print("> Choose a mode:")
-    match _enter_from_options(_SessionMode):
-        case _SessionMode.FILE:
-            _write_cards_to_file(filepath=pathlib.Path("output/new_anki_cards.csv"))
-        case _SessionMode.ANKI_CONNECT:
-            with _open_synced_anki_session() as anki_connect_client:
-                _repeat_until_interrupted(
-                    action=lambda: _add_card_to_anki(
-                        anki_connect_client=anki_connect_client
-                    )
-                )
-        case _SessionMode.EDIT:
-            with _open_synced_anki_session() as anki_connect_client:
-                _repeat_until_interrupted(
-                    action=lambda: edit_card_in_anki(
-                        anki_connect_client=anki_connect_client
-                    )
-                )
-        case unreachable:
-            typing.assert_never(unreachable)
+def add_cards_until_interrupted() -> None:
+    with _open_synced_anki_session() as anki_connect_client:
+        _repeat_until_interrupted(
+            action=lambda: _add_card_to_anki(anki_connect_client=anki_connect_client)
+        )
 
 
-if __name__ == "__main__":
-    anki_deutsch_adder()
+def edit_cards_until_interrupted() -> None:
+    with _open_synced_anki_session() as anki_connect_client:
+        _repeat_until_interrupted(
+            action=lambda: edit_card_in_anki(anki_connect_client=anki_connect_client)
+        )

@@ -8,6 +8,8 @@ output/
 
 .idea
 
+.agents
+
 .env
 
 **/__pycache__/*.pyc
